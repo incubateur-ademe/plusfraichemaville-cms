@@ -1060,7 +1060,7 @@ input FloatFilterInput {
   startsWith: Float
 }
 
-union GenericMorph = AideDecisionEtape | Charte | Cobenefice | ComponentCommonCitation | ComponentCommonImageWithCaption | ComponentFicheDiagnosticEtapeMiseEnOeuvre | ComponentFicheDiagnosticUtiliteMethode | ComponentFicheSolutionEtapeDiagnostic | ComponentFicheSolutionEtapeEntretien | ComponentFicheSolutionEtapeMiseEnOeuvre | ComponentFicheSolutionOups | ComponentRetourExperienceCalendrier | ComponentRetourExperienceContact | ComponentRetourExperienceSituation | Departement | Evenement | FicheDiagnostic | FicheSolution | I18NLocale | LienRexDiagnostic | Materiau | ObjectifDeveloppementDurable | Region | RetourExperience | RetourExperienceDiagnostic | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | SolutionRetourExperience | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Webinaire
+union GenericMorph = AideDecisionEtape | Charte | Cobenefice | ComponentCommonCitation | ComponentCommonImageWithCaption | ComponentFicheDiagnosticEtapeMiseEnOeuvre | ComponentFicheDiagnosticUtiliteMethode | ComponentFicheSolutionEtapeDiagnostic | ComponentFicheSolutionEtapeEntretien | ComponentFicheSolutionEtapeMiseEnOeuvre | ComponentFicheSolutionOups | ComponentRetourExperienceCalendrier | ComponentRetourExperienceContact | ComponentRetourExperienceSituation | Departement | Evenement | FicheDiagnostic | FicheSolution | I18NLocale | LienRexDiagnostic | Materiau | ObjectifDeveloppementDurable | Region | RetourExperience | RetourExperienceDiagnostic | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | SolutionRetourExperience | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Webinaire
 
 type I18NLocale {
   code: String
@@ -1560,6 +1560,9 @@ type Query {
   uploadFile(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UploadFile
   uploadFiles(filters: UploadFileFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UploadFile]!
   uploadFiles_connection(filters: UploadFileFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UploadFileEntityResponseCollection
+  uploadFolder(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UploadFolder
+  uploadFolders(filters: UploadFolderFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UploadFolder]!
+  uploadFolders_connection(filters: UploadFolderFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UploadFolderEntityResponseCollection
   usersPermissionsRole(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UsersPermissionsRole
   usersPermissionsRoles(filters: UsersPermissionsRoleFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UsersPermissionsRole]!
   usersPermissionsRoles_connection(filters: UsersPermissionsRoleFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UsersPermissionsRoleEntityResponseCollection
@@ -2143,6 +2146,7 @@ input UploadFileInput {
   caption: String
   ext: String
   focalPoint: JSON
+  folder: ID
   folderPath: String
   formats: JSON
   hash: String
@@ -2161,6 +2165,57 @@ input UploadFileInput {
 
 type UploadFileRelationResponseCollection {
   nodes: [UploadFile!]!
+}
+
+type UploadFolder {
+  createdAt: DateTime
+  documentId: ID!
+  name: String!
+  namePath: String
+  parent: UploadFolder
+  path: String!
+  updatedAt: DateTime
+}
+
+type UploadFolderEntity {
+  attributes: UploadFolder
+  id: ID
+}
+
+type UploadFolderEntityResponse {
+  data: UploadFolder
+}
+
+type UploadFolderEntityResponseCollection {
+  nodes: [UploadFolder!]!
+  pageInfo: Pagination!
+}
+
+input UploadFolderFiltersInput {
+  and: [UploadFolderFiltersInput]
+  children: UploadFolderFiltersInput
+  createdAt: DateTimeFilterInput
+  documentId: IDFilterInput
+  name: StringFilterInput
+  not: UploadFolderFiltersInput
+  or: [UploadFolderFiltersInput]
+  parent: UploadFolderFiltersInput
+  path: StringFilterInput
+  pathId: IntFilterInput
+  updatedAt: DateTimeFilterInput
+}
+
+input UploadFolderInput {
+  children: [ID]
+  locale: String
+  name: String
+  parent: ID
+  path: String
+  pathId: Int
+}
+
+type UploadFolderRelationResponseCollection {
+  nodes: [UploadFolder!]!
 }
 
 type UsersPermissionsCreateRolePayload {
