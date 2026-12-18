@@ -41,7 +41,7 @@
     "uuid": "e4944e2c-aae4-4dca-875c-81f718875299"
   },
   "engines": {
-    "node": ">=20.0.0 <=26.x.x",
+    "node": "26.15.1",
     "pnpm": ">=9.0.0"
   },
   "packageManager": "pnpm@10.32.1",
