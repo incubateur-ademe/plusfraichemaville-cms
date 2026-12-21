@@ -42,7 +42,11 @@ const sends = new Map(); // email -> dates d'envoi
 
 const random = () => crypto.randomBytes(32).toString("base64url");
 const hash = (value) => crypto.createHash("sha256").update(String(value)).digest("base64url");
-const sameSecret = (a, b) => crypto.timingSafeEqual(Buffer.from(hash(a)), Buffer.from(hash(b)));
+const sameSecret = (received, expected) => {
+  const a = Buffer.from(String(received ?? ""));
+  const b = Buffer.from(expected);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
 
 setInterval(() => {
   const now = Date.now();
