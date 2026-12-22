@@ -63,7 +63,7 @@
         }
       },
       "component": "common.citation",
-      "repeatable": true
+      "repeatable": false
     },
     "region": {
       "type": "relation",
