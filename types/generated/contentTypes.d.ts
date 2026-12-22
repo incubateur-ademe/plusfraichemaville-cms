@@ -662,47 +662,6 @@ export interface ApiDepartementDepartement extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiEvenementEvenement extends Struct.CollectionTypeSchema {
-  collectionName: 'evenements';
-  info: {
-    displayName: 'Ev\u00E9nement';
-    pluralName: 'evenements';
-    singularName: 'evenement';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    bouton_lien: Schema.Attribute.String;
-    bouton_texte: Schema.Attribute.String;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    date_fin: Schema.Attribute.DateTime & Schema.Attribute.Required;
-    description: Schema.Attribute.RichText &
-      Schema.Attribute.CustomField<
-        'plugin::ckeditor5.CKEditor',
-        {
-          preset: 'defaultHtml';
-        }
-      >;
-    image_principale: Schema.Attribute.Media<'images'> &
-      Schema.Attribute.Required;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::evenement.evenement'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    rank: Schema.Attribute.Integer;
-    type: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiFicheDiagnosticFicheDiagnostic
   extends Struct.CollectionTypeSchema {
   collectionName: 'fiche_diagnostics';
@@ -771,12 +730,6 @@ export interface ApiFicheDiagnosticFicheDiagnostic
         }
       >;
     description_courte: Schema.Attribute.String & Schema.Attribute.Required;
-    echelle: Schema.Attribute.Enumeration<['territoire', 'espace']>;
-    echelle_spatiale: Schema.Attribute.JSON &
-      Schema.Attribute.CustomField<
-        'plugin::multi-select.multi-select',
-        ['commune', 'espace_public']
-      >;
     echelle_thermique: Schema.Attribute.JSON &
       Schema.Attribute.CustomField<
         'plugin::multi-select.multi-select',
@@ -793,7 +746,6 @@ export interface ApiFicheDiagnosticFicheDiagnostic
       'fiche-diagnostic.etape-mise-en-oeuvre',
       true
     >;
-    explication_cout: Schema.Attribute.String;
     explication_source: Schema.Attribute.String;
     fiches_diagnostics_associees: Schema.Attribute.Relation<
       'oneToMany',
@@ -802,7 +754,6 @@ export interface ApiFicheDiagnosticFicheDiagnostic
     image_icone: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
-    image_principale: Schema.Attribute.Media<'images'>;
     indicateurs: Schema.Attribute.RichText &
       Schema.Attribute.CustomField<
         'plugin::ckeditor5.CKEditor',
@@ -849,7 +800,6 @@ export interface ApiFicheDiagnosticFicheDiagnostic
         }
       >;
     publishedAt: Schema.Attribute.DateTime;
-    rank: Schema.Attribute.Integer;
     slug: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
@@ -1073,24 +1023,12 @@ export interface ApiFicheSolutionFicheSolution
         };
       }>;
     libelle_avantage_solution: Schema.Attribute.String;
-    lien_fond_vert: Schema.Attribute.String &
-      Schema.Attribute.SetPluginOptions<{
-        versions: {
-          versioned: true;
-        };
-      }>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::fiche-solution.fiche-solution'
     > &
       Schema.Attribute.Private;
-    logo_partenaire: Schema.Attribute.Media<'images'> &
-      Schema.Attribute.SetPluginOptions<{
-        versions: {
-          versioned: true;
-        };
-      }>;
     materiaux: Schema.Attribute.Relation<
       'manyToMany',
       'api::materiau.materiau'
@@ -1119,12 +1057,6 @@ export interface ApiFicheSolutionFicheSolution
           preset: 'defaultHtml';
         }
       >;
-    rank: Schema.Attribute.Integer &
-      Schema.Attribute.SetPluginOptions<{
-        versions: {
-          versioned: true;
-        };
-      }>;
     slug: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -1429,7 +1361,7 @@ export interface ApiRetourExperienceDiagnosticRetourExperienceDiagnostic
           preset: 'defaultHtml';
         }
       >;
-    citations: Schema.Attribute.Component<'common.citation', true>;
+    citations: Schema.Attribute.Component<'common.citation', false>;
     climat_actuel: Schema.Attribute.String;
     climat_futur: Schema.Attribute.String;
     collectivite_info: Schema.Attribute.RichText &
@@ -1494,7 +1426,6 @@ export interface ApiRetourExperienceDiagnosticRetourExperienceDiagnostic
         }
       >;
     publishedAt: Schema.Attribute.DateTime;
-    rank: Schema.Attribute.Integer;
     resultats: Schema.Attribute.RichText &
       Schema.Attribute.CustomField<
         'plugin::ckeditor5.CKEditor',
@@ -1539,7 +1470,7 @@ export interface ApiRetourExperienceRetourExperience
         };
       }>;
     charte: Schema.Attribute.Relation<'manyToOne', 'api::charte.charte'>;
-    citations: Schema.Attribute.Component<'common.citation', true> &
+    citations: Schema.Attribute.Component<'common.citation', false> &
       Schema.Attribute.SetPluginOptions<{
         versions: {
           versioned: true;
@@ -2378,7 +2309,6 @@ declare module '@strapi/strapi' {
       'api::charte.charte': ApiCharteCharte;
       'api::cobenefice.cobenefice': ApiCobeneficeCobenefice;
       'api::departement.departement': ApiDepartementDepartement;
-      'api::evenement.evenement': ApiEvenementEvenement;
       'api::fiche-diagnostic.fiche-diagnostic': ApiFicheDiagnosticFicheDiagnostic;
       'api::fiche-solution.fiche-solution': ApiFicheSolutionFicheSolution;
       'api::lien-rex-diagnostic.lien-rex-diagnostic': ApiLienRexDiagnosticLienRexDiagnostic;

@@ -22,34 +22,16 @@
     },
     "description": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
       },
-      "required": true,
-      "customField": "plugin::ckeditor5.CKEditor"
+      "required": true
     },
     "etapes_mise_en_oeuvre": {
       "type": "component",
-      "repeatable": true,
-      "component": "fiche-diagnostic.etape-mise-en-oeuvre"
-    },
-    "rank": {
-      "type": "integer"
-    },
-    "image_principale": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "echelle": {
-      "type": "enumeration",
-      "enum": [
-        "territoire",
-        "espace"
-      ]
+      "component": "fiche-diagnostic.etape-mise-en-oeuvre",
+      "repeatable": true
     },
     "methode": {
       "type": "enumeration",
@@ -68,17 +50,17 @@
     },
     "besoin": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "indicateurs": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "delai_min": {
       "type": "float",
@@ -101,26 +83,26 @@
     },
     "avantage_description": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
       },
-      "required": true,
-      "customField": "plugin::ckeditor5.CKEditor"
+      "required": true
     },
     "vigilance_description": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
       },
-      "required": true,
-      "customField": "plugin::ckeditor5.CKEditor"
+      "required": true
     },
     "en_savoir_plus_description": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "fiches_diagnostics_associees": {
       "type": "relation",
@@ -129,25 +111,22 @@
     },
     "materiel": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "partenaire": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "objectifs": {
       "type": "component",
-      "repeatable": true,
-      "component": "fiche-diagnostic.utilite-methode"
-    },
-    "explication_cout": {
-      "type": "string"
+      "component": "fiche-diagnostic.utilite-methode",
+      "repeatable": true
     },
     "nom_scientifique": {
       "type": "string"
@@ -157,19 +136,11 @@
     },
     "echelle_thermique": {
       "type": "customField",
+      "customField": "plugin::multi-select.multi-select",
       "options": [
         "ilot_chaleur_urbain",
         "confort_thermique"
-      ],
-      "customField": "plugin::multi-select.multi-select"
-    },
-    "echelle_spatiale": {
-      "type": "customField",
-      "options": [
-        "commune",
-        "espace_public"
-      ],
-      "customField": "plugin::multi-select.multi-select"
+      ]
     },
     "lien_rex_diagnostics": {
       "type": "relation",
