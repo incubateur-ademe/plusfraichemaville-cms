@@ -30,23 +30,23 @@
     },
     "description": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
       },
-      "required": true,
-      "customField": "plugin::ckeditor5.CKEditor"
+      "required": true
     },
     "citations": {
       "type": "component",
-      "repeatable": true,
-      "component": "common.citation"
+      "component": "common.citation",
+      "repeatable": false
     },
     "collectivite_info": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "climat_actuel": {
       "type": "string"
@@ -59,45 +59,45 @@
     },
     "cout_description": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "financements": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "besoin": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "resultats": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "points_vigilance": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "apres": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "lien_rex_diagnostics": {
       "type": "relation",
@@ -107,20 +107,20 @@
     },
     "slug": {
       "type": "string",
-      "unique": true,
-      "required": true
+      "required": true,
+      "unique": true
     },
     "contacts": {
       "type": "component",
-      "repeatable": true,
-      "component": "retour-experience.contact"
+      "component": "retour-experience.contact",
+      "repeatable": true
     },
     "credits": {
       "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
       "options": {
         "preset": "defaultHtml"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      }
     },
     "guide_pdf": {
       "type": "media",
@@ -132,11 +132,8 @@
     },
     "resultats_images": {
       "type": "component",
-      "repeatable": true,
-      "component": "common.image-with-caption"
-    },
-    "rank": {
-      "type": "integer"
+      "component": "common.image-with-caption",
+      "repeatable": true
     },
     "cout_euro": {
       "type": "integer"
