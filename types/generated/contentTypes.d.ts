@@ -1418,6 +1418,7 @@ export interface ApiRetourExperienceDiagnosticRetourExperienceDiagnostic
       'api::retour-experience-diagnostic.retour-experience-diagnostic'
     > &
       Schema.Attribute.Private;
+    location: Schema.Attribute.JSON;
     points_vigilance: Schema.Attribute.RichText &
       Schema.Attribute.CustomField<
         'plugin::ckeditor5.CKEditor',
@@ -1436,6 +1437,10 @@ export interface ApiRetourExperienceDiagnosticRetourExperienceDiagnostic
     resultats_images: Schema.Attribute.Component<
       'common.image-with-caption',
       true
+    >;
+    retour_experience_diagnostics: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::retour-experience-diagnostic.retour-experience-diagnostic'
     >;
     slug: Schema.Attribute.String &
       Schema.Attribute.Required &
