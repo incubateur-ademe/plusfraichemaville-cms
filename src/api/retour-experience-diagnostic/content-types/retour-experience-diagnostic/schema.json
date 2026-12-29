@@ -137,6 +137,14 @@
     },
     "cout_euro": {
       "type": "integer"
+    },
+    "location": {
+      "type": "json"
+    },
+    "retour_experience_diagnostics": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::retour-experience-diagnostic.retour-experience-diagnostic"
     }
   }
 }
